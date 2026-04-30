@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">My Portfolio</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#calculator">Skill Impact</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="container">
+                <h1>Hello, I'm Nathan Hoerst</h1>
+                <p>Sales Associate & Management Major at Xavier University.</p>
+                <a href="#about" class="btn">Learn More</a>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About Me</h2>
+                <p>I am a Sales Associate and a Management Major at Xavier University with a passion for sports, hunting, fishing, and working outside. I thrive in environments where I can apply my leadership skills and love for the outdoors to real-world challenges.</p>
+            </div>
+        </section>
+
+        <section id="calculator" class="section dark">
+            <div class="container">
+                <h2>Skill Impact Calculator</h2>
+                <p>See how dedicated practice translates into project impact.</p>
+                <div class="calculator-box">
+                    <div class="input-group">
+                        <label for="hours">Practice Hours (per week):</label>
+                        <input type="number" id="hours" min="0" max="168" value="10">
+                    </div>
+                    <div class="input-group">
+                        <label for="experience">Prior Experience (years):</label>
+                        <input type="number" id="experience" min="0" max="50" value="1">
+                    </div>
+                    <div class="result-area">
+                        <h3>Estimated Impact Score: <span id="impact-score">0</span></h3>
+                        <p id="impact-desc">Keep practicing to grow your impact!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <h2>Background & Achievements</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Certified Foot Specialist</h3>
+                        <p>Specialized certification demonstrating expertise and attention to detail in foot care and related health standards.</p>
+                    </div>
+                    <div class="card">
+                        <h3>St. Xavier High School Alumnus</h3>
+                        <p>Proud graduate of St. Xavier High School, where I built a strong foundation in leadership and community service.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <p>Interested in collaborating? Send me a message!</p>
+                <form id="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Nathan Hoerst. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
