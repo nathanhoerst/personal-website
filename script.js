@@ -1,43 +1,50 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const hoursInput = document.getElementById('hours');
-    const experienceInput = document.getElementById('experience');
-    const impactScoreDisplay = document.getElementById('impact-score');
-    const impactDescDisplay = document.getElementById('impact-desc');
-    const contactForm = document.getElementById('contact-form');
+function updateTimer(targetDate, elementIds) {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
 
-    function calculateImpact() {
-        const hours = parseFloat(hoursInput.value) || 0;
-        const experience = parseFloat(experienceInput.value) || 0;
-
-        // A simple formula for impact: (hours * 10) + (experience * 50)
-        const score = Math.floor((hours * 10) + (experience * 50));
-        
-        // Update the display
-        impactScoreDisplay.textContent = score.toLocaleString();
-
-        // Update the description based on the score
-        if (score === 0) {
-            impactDescDisplay.textContent = "Start your journey today!";
-        } else if (score < 200) {
-            impactDescDisplay.textContent = "You're building a solid foundation.";
-        } else if (score < 500) {
-            impactDescDisplay.textContent = "You're making a noticeable impact!";
-        } else {
-            impactDescDisplay.textContent = "Expert level! Your contribution is significant.";
-        }
+    if (distance < 0) {
+        return; // Timer finished
     }
 
-    // Listen for changes in the input fields
-    hoursInput.addEventListener('input', calculateImpact);
-    experienceInput.addEventListener('input', calculateImpact);
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
 
-    // Initial calculation on load
-    calculateImpact();
+    if (document.getElementById(elementIds.days)) {
+        document.getElementById(elementIds.days).textContent = days.toString().padStart(2, '0');
+        document.getElementById(elementIds.hours).textContent = hours.toString().padStart(2, '0');
+        document.getElementById(elementIds.minutes).textContent = minutes.toString().padStart(2, '0');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Graduation Date: May 15, 2027
+    const gradDate = new Date("May 15, 2027 00:00:00").getTime();
+    
+    // Hunting Season (Ohio Archery): September 26, 2026
+    const huntDate = new Date("September 26, 2026 00:00:00").getTime();
+
+    // Update timers every minute
+    setInterval(() => {
+        updateTimer(gradDate, { days: 'days', hours: 'hours', minutes: 'minutes' });
+        updateTimer(huntDate, { days: 'h-days', hours: 'h-hours', minutes: 'h-minutes' });
+    }, 1000);
+
+    // Initial call
+    updateTimer(gradDate, { days: 'days', hours: 'hours', minutes: 'minutes' });
+    updateTimer(huntDate, { days: 'h-days', hours: 'h-hours', minutes: 'h-minutes' });
 
     // Handle the contact form submission
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        alert('Thanks for your message! This is a demo site, so no email was actually sent, but the form interaction works.');
-        contactForm.reset();
-    });
+    const contactForm = document.getElementById('contact-form');
+    const successMessage = document.getElementById('form-success');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Hide the form
+            contactForm.style.display = 'none';
+            // Show the success message
+            successMessage.style.display = 'block';
+        });
+    }
 });

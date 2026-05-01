@@ -3,94 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Portfolio</title>
+    <title>Nathan Hoerst | Professional Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
+<body class="theme-professional">
     <header>
-        <nav>
-            <div class="logo">My Portfolio</div>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#calculator">Skill Impact</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Nathan Hoerst</a>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">Professional</a></li>
+                    <li><a href="interests.html">Interests</a></li>
+                    <li><a href="achievements.html">Achievements</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <section id="hero" class="hero">
+        <section class="hero" style="background-image: url('Downtown_Cincinnati_viewed_from_Mt._Adams.jpg');">
             <div class="container">
-                <h1>Hello, I'm Nathan Hoerst</h1>
-                <p>Sales Associate & Management Major at Xavier University.</p>
-                <a href="#about" class="btn">Learn More</a>
-            </div>
-        </section>
-
-        <section id="about" class="section">
-            <div class="container">
-                <h2>About Me</h2>
-                <p>I am a Sales Associate and a Management Major at Xavier University with a passion for sports, hunting, fishing, and working outside. I thrive in environments where I can apply my leadership skills and love for the outdoors to real-world challenges.</p>
-            </div>
-        </section>
-
-        <section id="calculator" class="section dark">
-            <div class="container">
-                <h2>Skill Impact Calculator</h2>
-                <p>See how dedicated practice translates into project impact.</p>
-                <div class="calculator-box">
-                    <div class="input-group">
-                        <label for="hours">Practice Hours (per week):</label>
-                        <input type="number" id="hours" min="0" max="168" value="10">
-                    </div>
-                    <div class="input-group">
-                        <label for="experience">Prior Experience (years):</label>
-                        <input type="number" id="experience" min="0" max="50" value="1">
-                    </div>
-                    <div class="result-area">
-                        <h3>Estimated Impact Score: <span id="impact-score">0</span></h3>
-                        <p id="impact-desc">Keep practicing to grow your impact!</p>
+                <img src="IMG_5734.JPG" alt="Nathan Hoerst Professional Photo" class="profile-pic">
+                <h1>Nathan Hoerst</h1>
+                <p>Management Major at Xavier University</p>
+                <div class="countdown-container">
+                    <h3>Countdown to Graduation</h3>
+                    <p>May 15, 2027</p>
+                    <div id="grad-timer" class="timer">
+                        <div class="timer-unit"><span id="days">00</span><span>Days</span></div>
+                        <div class="timer-unit"><span id="hours">00</span><span>Hours</span></div>
+                        <div class="timer-unit"><span id="minutes">00</span><span>Mins</span></div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <section id="projects" class="section">
-            <div class="container">
-                <h2>Background & Achievements</h2>
-                <div class="grid">
-                    <div class="card">
-                        <h3>Certified Foot Specialist</h3>
-                        <p>Specialized certification demonstrating expertise and attention to detail in foot care and related health standards.</p>
-                    </div>
-                    <div class="card">
-                        <h3>St. Xavier High School Alumnus</h3>
-                        <p>Proud graduate of St. Xavier High School, where I built a strong foundation in leadership and community service.</p>
-                    </div>
+                <div class="skill-tags">
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Management</span>
+                    <span class="tag">Sales Strategy</span>
+                    <span class="tag">Teamwork</span>
+                    <span class="tag">Problem Solving</span>
                 </div>
             </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
         </section>
 
-        <section id="contact" class="section">
+        <section id="contact" class="section bg-alt">
             <div class="container">
-                <h2>Get In Touch</h2>
-                <p>Interested in collaborating? Send me a message!</p>
-                <form id="contact-form">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <textarea placeholder="Your Message" required></textarea>
-                    <button type="submit" class="btn">Send Message</button>
-                </form>
+                <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+                    <h2>Contact Me</h2>
+                    <p style="color: var(--text-dark); margin-bottom: 3rem;">Interested in collaborating or have a question about my experience? Send me a message below!</p>
+                    
+                    <form id="contact-form" class="card" style="text-align: left;">
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Name</label>
+                            <input type="text" id="name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px;">
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Email</label>
+                            <input type="email" id="email" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px;">
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Message</label>
+                            <textarea id="message" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px; min-height: 150px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; padding: 1rem; background: var(--navy); border: none; font-weight: 700; color: white; cursor: pointer; border-radius: 8px;">Send Message</button>
+                    </form>
+
+                    <div id="form-success" style="display: none; padding: 3rem;" class="card">
+                        <i class="fas fa-paper-plane" style="font-size: 3rem; color: var(--navy); margin-bottom: 1.5rem;"></i>
+                        <h3>Message Sent!</h3>
+                        <p>Thanks for reaching out, Nathan will get back to you soon.</p>
+                        <button onclick="location.reload()" class="btn" style="margin-top: 1.5rem; background: var(--navy);">Send Another</button>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Nathan Hoerst. All rights reserved.</p>
+        <div class="container">
+            <p>&copy; 2026 Nathan Hoerst. Built for Excellence.</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
